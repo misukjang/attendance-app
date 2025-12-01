@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>모바일 근태관리 - QR 버전</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- 공개 QR 스캔 라이브러리 -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>모바일 근태관리 (QR 기능 포함)</h1>
+
+    <section id="loginSection" class="card">
+      <h2>로그인</h2>
+      <input id="nameInput" placeholder="이름을 입력하세요" />
+      <button id="saveNameBtn">저장</button>
+    </section>
+
+    <section id="workSection" class="card hidden">
+      <h2 id="hello"></h2>
+      <div class="btns">
+        <button id="checkInBtn">출근하기</button>
+        <button id="checkOutBtn" class="secondary">퇴근하기</button>
+        <button id="qrBtn" class="ghost">QR로 출근하기</button>
+        <button id="exportBtn" class="ghost">CSV 내보내기</button>
+      </div>
+
+      <div id="qrArea" class="hidden">
+        <h3>QR 코드 스캔</h3>
+        <div id="qr-reader" style="width:260px"></div>
+        <button id="closeQrBtn" class="danger">QR 닫기</button>
+      </div>
+
+      <hr/>
+      <h3>내 근무 기록</h3>
+      <ul id="logList" class="list"></ul>
+      <button id="clearBtn" class="danger">모든 기록 초기화</button>
+      <p class="hint">* 이 프로토타입은 브라우저 LocalStorage에 저장됩니다.</p>
+    </section>
+
+    <footer>
+      <a href="admin.html">관리자 화면(프로토타입)</a>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
